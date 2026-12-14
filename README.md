@@ -4,11 +4,11 @@ A static single-page app designed for GitHub Pages. It tracks match results, pla
 
 ## Firebase project
 
-The site is wired to the Firebase web app **Touchline GitHub Pages** in project `touchline-fc-mobile-tracker`. Email/Password sign-in is enabled. Cloud Firestore Standard is provisioned in Mumbai (`asia-south1`) on the no-cost Spark plan.
+The site is already wired to the Firebase web app **Touchline GitHub Pages** in project `touchline-fc-mobile-tracker`. Email/Password sign-in is enabled. Cloud Firestore Standard is provisioned in Mumbai (`asia-south1`) on the no-cost Spark plan.
 
 Published Firestore rules keep accounts separate: a signed-in user can read and write only documents under their own `users/{uid}` path. Firebase's web app config is included in the static code; it identifies the project and is not a service credential.
 
-The published site is https://superdudep060.github.io/touchline-fc-mobile-tracker/. Its host (`superdudep060.github.io`) is authorized in Firebase Authentication. Add any custom domain there before using it for sign-in.
+The published site is available at https://superdudep060.github.io/touchline-fc-mobile-tracker/. Its host (`superdudep060.github.io`) is authorized in Firebase Authentication. Add any custom domain there before using it for sign-in.
 
 ## Publish on GitHub Pages
 
@@ -16,7 +16,7 @@ GitHub Pages serves the repository root from the `main` branch. In **Settings �
 
 ## Rating model
 
-Ratings use a 1.0–10.0 scale, starting near 6.1–6.2. The score adjusts for the match result and goal difference, then weights recorded goals differently for attackers, midfielders, defenders and goalkeepers. Assists, clean sheets, goalkeeper saves, tackles, key passes, errors and player of the match also affect the score. These are tracking estimates, not official FC Mobile ratings.
+Ratings use a 1.0–10.0 scale. Each match score starts at 6.0, adjusts for win/draw/loss and goal difference, then weights goals, assists, and errors by position. Season awards show the top scorer, top assister, and MVP (highest average match rating among players with appearances). These are tracking estimates, not official FC Mobile ratings.
 
 ## Data
 

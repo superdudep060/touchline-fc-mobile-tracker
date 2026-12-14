@@ -39,7 +39,7 @@ function persist() {
     syncTimer=setTimeout(async()=>{ try { await firestoreApi.setDoc(firestoreApi.doc(firestoreApi.db,'users',authUser.uid,'data','career'),{...data,updatedAt:Date.now()}); setSync('SYNCED'); } catch(e){setSync('SYNC ERROR'); toast(firebaseError(e));} },450);
   }
 }
-function setSync(value){ const el=document.querySelector('#saveState'); if(el) el.textContent=authUser?`● ${value}`:'● LOCAL PREVIEW'; }
+function setSync(value){ const el=document.querySelector('#saveState'); if(el) el.textContent=authUser?`● ${value}`:''; }
 function toast(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
 function render(){
   const appearances=data.matches.reduce((n,m)=>n+(m.performances||[]).length,0);
@@ -61,7 +61,7 @@ function render(){
 }
 function renderAwards(){
   const stats=data.players.map(p=>{const items=playerMatches(p.id),goals=items.reduce((n,x)=>n+(Number(x.performance.goals)||0),0),assists=items.reduce((n,x)=>n+(Number(x.performance.assists)||0),0),rating=avgRating(items);return{p,apps:items.length,goals,assists,rating};});
-  const leader=(key)=>stats.filter(x=>x.apps).sort((a,b)=>b[key]-a[key]||(b.rating||0)-(a.rating||0))[0];
+  const leader=(key)=>stats.filter(x=>x.apps&&x[key]>0).sort((a,b)=>b[key]-a[key]||(b.rating||0)-(a.rating||0))[0];
   const scorers=leader('goals'),creators=leader('assists'),mvp=stats.filter(x=>x.apps).sort((a,b)=>(b.rating||0)-(a.rating||0)||b.apps-a.apps||b.goals-a.goals)[0];
   const cards=[['⚽','TOP SCORER',scorers,scorers?`${scorers.goals} goals`:'—'],['✦','TOP ASSISTER',creators,creators?`${creators.assists} assists`:'—'],['★','SEASON MVP',mvp,mvp?`${mvp.rating.toFixed(1)} avg rating`:'—']];
   document.querySelector('#awardsList').innerHTML=cards.map(([icon,title,item,value])=>`<article class="award-card"><span class="award-icon">${icon}</span><div><div class="award-label">${title}</div><strong>${item?esc(item.p.name):'—'}</strong><small>${value}</small></div></article>`).join('');
