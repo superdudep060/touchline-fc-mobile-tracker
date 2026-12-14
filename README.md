@@ -1,6 +1,6 @@
 # Touchline — FC Mobile career tracker
 
-A static single-page app designed for GitHub Pages. It tracks match results, player appearances, goals, assists and position-aware performance ratings. Player transfers update their current club while retaining the full match record; former players remain available under **All-time**.
+A static single-page app designed for GitHub Pages. It tracks match results, starting XIs by formation, substitutes used, goals, assists and position-aware ratings. Only starters and marked substitutes receive a match rating. Transfers retain the full match record; former players remain available under **All-time**.
 
 ## Firebase project
 
@@ -16,7 +16,7 @@ GitHub Pages serves the repository root from the `main` branch. In **Settings �
 
 ## Rating model
 
-Ratings use a 1.0–10.0 scale. Each match score starts at 6.0, adjusts for win/draw/loss and goal difference, then weights goals, assists, and errors by position. Season awards show the top scorer, top assister, and MVP (highest average match rating among players with appearances). These are tracking estimates, not official FC Mobile ratings.
+Ratings use a 1.0–10.0 scale. Each match score starts at 6.0, adjusts for win/draw/loss and goal difference, then weights goals, assists, and errors by the player’s formation position. Season awards show the top scorer, top assister, and MVP (highest average match rating among players with appearances). These are tracking estimates, not official FC Mobile ratings.
 
 ## Data
 
