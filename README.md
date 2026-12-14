@@ -4,15 +4,15 @@ A static single-page app designed for GitHub Pages. It tracks match results, pla
 
 ## Firebase project
 
-The site is already wired to the Firebase web app **Touchline GitHub Pages** in project `touchline-fc-mobile-tracker`. Email/Password sign-in is enabled. Cloud Firestore Standard is provisioned in Mumbai (`asia-south1`) on the no-cost Spark plan.
+The site is wired to the Firebase web app **Touchline GitHub Pages** in project `touchline-fc-mobile-tracker`. Email/Password sign-in is enabled. Cloud Firestore Standard is provisioned in Mumbai (`asia-south1`) on the no-cost Spark plan.
 
 Published Firestore rules keep accounts separate: a signed-in user can read and write only documents under their own `users/{uid}` path. Firebase's web app config is included in the static code; it identifies the project and is not a service credential.
 
-When the GitHub Pages site is published, add its host name to **Firebase Console → Authentication → Settings → Authorized domains**. GitHub Pages URLs use `<owner>.github.io`; if using a custom domain, add that domain too.
+The published site is https://superdudep060.github.io/touchline-fc-mobile-tracker/. Its host (`superdudep060.github.io`) is authorized in Firebase Authentication. Add any custom domain there before using it for sign-in.
 
 ## Publish on GitHub Pages
 
-The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`. Push the site to a repository's `main` branch, then open **Settings → Pages** and select **GitHub Actions** as the build and deployment source. The workflow publishes the repository root on each push.
+GitHub Pages serves the repository root from the `main` branch. In **Settings → Pages**, select **Deploy from a branch**, then choose `main` and `/(root)`. New commits to `main` publish automatically.
 
 ## Rating model
 
