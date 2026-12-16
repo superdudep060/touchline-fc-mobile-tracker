@@ -16,7 +16,7 @@ GitHub Pages serves the repository root from the `main` branch. In **Settings �
 
 ## Rating model
 
-Ratings use a 1.0–10.0 scale. Each match score starts at 6.0, adjusts for win/draw/loss and goal difference, then weights goals, assists, and errors by the player’s formation position. Season awards show the top scorer, top assister, and MVP (highest average match rating among players with appearances). These are tracking estimates, not official FC Mobile ratings.
+Ratings use a 1.0–10.0 scale. Each match score starts at 6.0 and adjusts for result, goal difference, and player stats. Match context is weighted by position: pass accuracy and possession affect midfielders most, while shots and shots on target affect attackers most. Goalkeepers receive a +1.5 clean-sheet boost. Season awards show the top scorer, top assister, and MVP (highest average match rating among players with appearances). These are tracking estimates, not official FC Mobile ratings.
 
 ## Data
 
